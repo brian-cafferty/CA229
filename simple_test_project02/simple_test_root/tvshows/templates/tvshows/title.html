@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highest Rated Sitcoms</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa; /* Light background color */
+            color: #333;
+        }
+        
+        nav {
+            background-color: #ff6600; /* Orange background for nav */
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            display: inline-block;
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #e64d00; /* Darker orange for nav links */
+            transition: background-color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: #ff8000; /* Lighter orange on hover */
+        }
+        
+        .container {
+            max-width: 2000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff; /* White container background */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: black;
+        }
+        
+        h1 {
+            text-align: center;
+            color: orange; /* Orange color for headings */
+            margin-bottom: 20px;
+            font-size: 50px;
+        }
+        
+        h2 {
+            text-align: left;
+            color: orange; /* Orange color for headings */
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        h3 {
+            text-align: left;
+            color: black; /* Orange color for headings */
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .sitcom {
+            font-weight: bold; /* Bold text for sitcom titles */
+            margin-bottom: 10px;
+            color: black;
+        }
+        
+        p {
+            font-style: italic; /* Italicize the text */
+            font-size: 24px; /* Larger font size */
+            margin-left: 20px; /* Left margin */
+        }
+        
+        /* Style for TvInfo items */
+        .info-container {
+            display: none; /* Hide info container by default */
+            margin-top: 10px;
+        }
+        
+        /* Style for checkbox input and label */
+        .toggle-button {
+            display: none; /* Hide the checkbox */
+        }
+        
+        .toggle-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #e64d00;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .toggle-label:hover {
+            background-color: #ff8000; /* Lighter orange on hover */
+        }
+        
+        /* Show info-container when checkbox is checked */
+        .toggle-button:checked ~ .info-container {
+            display: block;
+        }
+        .footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #ddd; /* Light gray background for footer */
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sitcom Central</h1>
+    <nav>
+        <ul>
+            <li><a href="/" class="nav-link">Home</a></li>
+            <li><a href="/tvshows/titles" class="nav-link">Rankings</a></li>
+            <li><a href="/tvshows/info" class="nav-link">Review</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+        </ul>
+    </nav>
+    <p>Highest Rated Sitcoms according to our members.</p>
+    <div class="container">
+        <div>
+            <u><h2>List of Highest Rated Sitcoms <i>(By Date Released)</i></h2></u>
+            <ul>
+                {% for title in object_list|dictsort:"date" %}
+                        <h3 style="font-size: 30px;">{{ forloop.counter }}) {{ title.title }} ({{ title.date }})</h3> 
+                        <a href="{% url 'titledetail' pk=title.pk %}" style="margin-left: 10px;">View Details</a>
+                        <input type="checkbox" id="toggle-{{ forloop.counter }}" class="toggle-button">
+                        <label for="toggle-{{ forloop.counter }}" class="toggle-label">See Reviews</label>
+                        {% for info in title.tvinfo_set.all %}
+                            <div class="info-container">
+                                <div><strong>Name:</strong> {{ info.name }}</div>
+                                <div><strong>Review:</strong> {{ info.review }}</div>
+                                <div><strong>Rating:</strong> {{ info.rating }}</div>
+                            </div>
+                        {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2024 Sitcom Central. All rights reserved.</p>
+    </div>
+</body>
+</html>
+

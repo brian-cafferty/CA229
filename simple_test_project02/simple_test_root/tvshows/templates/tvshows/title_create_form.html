@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Movie Title</title>
+    <style>
+        /* General CSS styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa; /* Light background color */
+            color: #333;
+            background-image: url('/static/home.jsn.webp'); /* Replace with your image path */
+            background-position: center; /* Center the background image */
+        }
+		header {
+            background-color: #fff; /* White background for header */
+            padding: 20px 0;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff; /* White container background */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: black;
+        }
+        
+        h2 {
+            text-align: center;
+            color: orange; /* Orange color for headings */
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        nav {
+            background-color: #ff6600; /* Orange background for nav */
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: #ff8000; /* Lighter orange on hover */
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        input[type="text"],
+        textarea {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        input[type="submit"] {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #e64d00;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        input[type="submit"]:hover {
+            background-color: #ff8000; /* Lighter orange on hover */
+        }
+        
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #ddd; /* Light gray background for footer */
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<header>
+        <h2>Create Movie Title</h2>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/tvshows/titles">Rankings</a></li>
+                <li><a href="/tvshows/info">Info</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Submit" />
+    </form>
+    {% if object %}
+        <h3>{{ object.title }}</h3>
+        {% if object.photo %}
+            <img src="{% static object.photo.url %}" alt="{{ object.title }}">
+        {% endif %}
+        <p>{{ object.title }} was released in {{ object.date | lower }}</p>
+        <p><a href="{% url 'titledetail' pk=object.pk %}">View {{ object.title }}</a></p>
+    {% endif %}
+</div>
+
+<footer>
+    <p>&copy; 2024 Sitcom Central. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

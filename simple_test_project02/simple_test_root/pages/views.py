@@ -46,7 +46,7 @@ def contact(request):
 				cd['subject'],
 				cd['message'],
 				cd.get('email', 'noreply@dcu.ie'),
-				['student@dcu.ie'], # change this
+				['student@dcu.ie'], 
 				connection=con
 			)
 			return HttpResponseRedirect('/contact?submitted=True')

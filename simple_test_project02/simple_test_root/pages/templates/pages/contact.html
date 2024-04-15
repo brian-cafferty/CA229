@@ -1,22 +1,143 @@
-{% extends "pages/page.html" %}
-{% block title %}Contact Us{% endblock title %}
-{% block main_content %}
-	<h1>Contact us</h1>
-	{% if submitted %}
-		<p class="success">
-		Your message was submitted successfully. Thank you.
-		</p>
+  <style>
 
-	{% else %}
-		<form action="" method="post" novalidate>
-		<table>
-			{{ form.as_table }}
-			<tr>
-				<td>&nbsp;</td>
-				<td><input type="submit" value="Submit"></td>
-			</tr>
-		</table>
-		{% csrf_token %}
-		</form>
-	{% endif %}
-{% endblock main_content %}
+        /* Additional CSS styles specific to the contact page */
+		body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa; /* Light background color */
+            color: #333;
+            /* Set background image */
+            background-image: url('/static/home.jsn.webp'); /* Replace with your image path */
+            background-position: center; /* Center the background image */
+        }
+		header {
+            background-color: #fff; /* White background for header */
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #ff6600; /* Orange background for nav */
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            display: inline-block;
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #e64d00; /* Darker orange for nav links */
+            transition: background-color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: #ff8000; /* Lighter orange on hover */
+        }
+        
+
+        h1 {
+            text-align: center;
+            color: orange; /* Orange color for headings */
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff; /* White container background */
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+        }
+
+        table tr td {
+            padding: 10px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #e64d00;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #ff8000; /* Lighter orange on hover */
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 20px;
+        }
+		.footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #ddd; /* Light gray background for footer */
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Contact us</h1>
+        <nav>
+            <ul>
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/tvshows/titles" class="nav-link">Rankings</a></li>
+                <li><a href="/tvshows/info" class="nav-link">Review</a></li>
+				<li><a href="/contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    {% if submitted %}
+        <p class="success">
+            Your message was submitted successfully. Thank you.
+        </p>
+    {% else %}
+        <form action="" method="post" novalidate>
+            <table>
+				<p><i>Feel we can improve the website? Let us know!</i></p>
+                {{ form.as_table }}
+                <tr>
+					
+                    <td colspan="2"><input type="submit" value="Submit"></td>
+                </tr>
+            </table>
+            {% csrf_token %}
+        </form>
+    {% endif %}
+	<div class="footer">
+        <p>&copy; 2024 Sitcom Central. All rights reserved.</p>
+    </div>
