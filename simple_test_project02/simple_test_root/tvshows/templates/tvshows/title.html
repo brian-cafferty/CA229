@@ -9,12 +9,12 @@
             font-family: 'Roboto', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f8f9fa; /* Light background color */
+            background-color: #f8f9fa;
             color: #333;
         }
         
         nav {
-            background-color: #ff6600; /* Orange background for nav */
+            background-color: #ff6600;
             color: #fff;
             padding: 20px 0;
             text-align: center;
@@ -36,65 +36,61 @@
             color: #fff;
             padding: 10px 20px;
             border-radius: 5px;
-            background-color: #e64d00; /* Darker orange for nav links */
+            background-color: #e64d00; 
             transition: background-color 0.3s ease;
         }
         
         nav ul li a:hover {
-            background-color: #ff8000; /* Lighter orange on hover */
+            background-color: #ff8000;
         }
         
         .container {
             max-width: 2000px;
             margin: 20px auto;
             padding: 20px;
-            background-color: #fff; /* White container background */
+            background-color: #fff;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
             color: black;
         }
         
         h1 {
             text-align: center;
-            color: orange; /* Orange color for headings */
+            color: orange;
             margin-bottom: 20px;
             font-size: 50px;
         }
         
         h2 {
             text-align: left;
-            color: orange; /* Orange color for headings */
+            color: orange;
             margin-bottom: 20px;
             font-size: 28px;
         }
         
         h3 {
             text-align: left;
-            color: black; /* Orange color for headings */
+            color: black; 
             margin-bottom: 20px;
             font-size: 20px;
         }
         
         .sitcom {
-            font-weight: bold; /* Bold text for sitcom titles */
+            font-weight: bold; 
             margin-bottom: 10px;
             color: black;
         }
         
         p {
-            font-style: italic; /* Italicize the text */
-            font-size: 24px; /* Larger font size */
-            margin-left: 20px; /* Left margin */
+            font-style: italic; 
+            font-size: 24px; 
+            margin-left: 20px; 
         }
-        
-        /* Style for TvInfo items */
         .info-container {
-            display: none; /* Hide info container by default */
+            display: none; 
             margin-top: 10px;
         }
-        
-        /* Style for checkbox input and label */
         .toggle-button {
-            display: none; /* Hide the checkbox */
+            display: none; 
         }
         
         .toggle-label {
@@ -108,18 +104,35 @@
         }
         
         .toggle-label:hover {
-            background-color: #ff8000; /* Lighter orange on hover */
+            background-color: #ff8000; 
         }
         
-        /* Show info-container when checkbox is checked */
+       
         .toggle-button:checked ~ .info-container {
             display: block;
         }
         .footer {
             text-align: center;
             padding: 10px;
-            background-color: #ddd; /* Light gray background for footer */
+            background-color: #ddd; 
             margin-top: 20px;
+        }
+        .add-sitcom-button {
+            position: absolute;
+            top: 20px; 
+            right: 20px; 
+            background-color: #e64d00;
+            border-radius: 5px;
+            padding: 10px 20px;
+        }
+        
+        .add-sitcom-button a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .add-sitcom-button a:hover {
+            background-color: #ff8000;
         }
     </style>
 </head>
@@ -136,9 +149,9 @@
     <p>Highest Rated Sitcoms according to our members.</p>
     <div class="container">
         <div>
-            <u><h2>List of Highest Rated Sitcoms <i>(By Date Released)</i></h2></u>
+            <u><h2>List of Highest Rated Sitcoms</h2></u>
             <ul>
-                {% for title in object_list|dictsort:"date" %}
+                {% for title in object_list %}
                         <h3 style="font-size: 30px;">{{ forloop.counter }}) {{ title.title }} ({{ title.date }})</h3> 
                         <a href="{% url 'titledetail' pk=title.pk %}" style="margin-left: 10px;">View Details</a>
                         <input type="checkbox" id="toggle-{{ forloop.counter }}" class="toggle-button">
@@ -153,6 +166,9 @@
                 {% endfor %}
             </ul>
         </div>
+    </div>
+    <div class="add-sitcom-button">
+        <a href="/tvshows/titles/create">Add Sitcom</a>
     </div>
     <div class="footer">
         <p>&copy; 2024 Sitcom Central. All rights reserved.</p>
