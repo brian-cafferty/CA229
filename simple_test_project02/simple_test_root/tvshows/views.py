@@ -95,25 +95,14 @@ class InfoDelete(DeleteView):
   success_url = reverse_lazy("titlelist")
 
 def sitcom_list(request):
-    # Fetch all TV titles
     tv_titles = TvTitle.objects.all()
-
-    # Get the sorting criterion from the query parameters
-    sort_criteria = request.GET.get('sort', 'highest_rating')  # Default to sorting by highest rating
-
-    # Define default sorting by highest rating
+    sort_criteria = request.GET.get('sort', 'natural_order')
     order_by_criteria = '-rating'
-
-    # Set the sorting criteria based on the selected option
     if sort_criteria == 'lowest_rating':
         order_by_criteria = 'rating'
     elif sort_criteria == 'year_released_asc':
         order_by_criteria = 'date'
     elif sort_criteria == 'year_released_desc':
         order_by_criteria = '-date'
-
-    # Sort the TV titles based on the selected criterion
     sorted_titles = tv_titles.order_by(order_by_criteria)
-
-    # Render the template with sorted TV titles
     return render(request, 'your_app/sitcom_list.html', {'sorted_titles': sorted_titles})
