@@ -146,8 +146,17 @@
             <li><a href="/contact">Contact Us</a></li>
         </ul>
     </nav>
+    <form id="sortForm" method="get">
+        <label for="sortSelect">Sort By:</label>
+        <select id="sortSelect" name="sort" onchange="this.form.submit()">
+            <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>Newest</option>
+            <option value="oldest" {% if request.GET.sort == 'oldest' %}selected{% endif %}>Oldest</option>
+            <option value="highest_rating" {% if request.GET.sort == 'highest_rating' %}selected{% endif %}>Highest Rating</option>
+            <option value="lowest_rating" {% if request.GET.sort == 'lowest_rating' %}selected{% endif %}>Lowest Rating</option>
+        </select>
+    </form>
+    
     <p>Highest Rated Sitcoms according to our members.</p>
-    <div class="container">
         <div>
             <u><h2>List of Highest Rated Sitcoms</h2></u>
             <ul>
@@ -175,4 +184,9 @@
     </div>
 </body>
 </html>
-
+<script>
+    // JavaScript function to submit the form when dropdown value changes
+    document.getElementById('sortSelect').onchange = function() {
+        document.getElementById('sortForm').submit();
+    };
+</script>
